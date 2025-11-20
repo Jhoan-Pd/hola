@@ -6,7 +6,17 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'cambia-esta-secret-key'
 DEBUG = True
 
-ALLOWED_HOSTS = ['*']  # en Railway se ajusta si quieres restringir
+ALLOWED_HOSTS = [
+    '127.0.0.1',
+    'localhost',
+    'web-production-a4af.up.railway.app',  # dominio Railway
+    '.up.railway.app',                      # cualquier subdominio de Railway (opcional)
+]
+
+CSRF_TRUSTED_ORIGINS = [
+    'https://web-production-a4af.up.railway.app',
+    'https://*.up.railway.app',  # opcional, por si Railway te cambia subdominio
+]
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -15,7 +25,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-
+    
     'accounts',
     'restaurant',
 ]
